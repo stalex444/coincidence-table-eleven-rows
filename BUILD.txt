@@ -1,6 +1,6 @@
 Build record: coincidence-table-eleven-rows (assembled on the author's machine)
 Rewritten 2026-12-02 (UTC) so that it describes the package as it now stands; extended the same day for
-state D.
+states D and E.
 
 About this record
   It was kept while the package was assembled on the author's machine. When it was written nothing had been
@@ -10,7 +10,7 @@ About this record
   Sections 1 to 8 describe the present files and the runs made on them. Section 9 keeps the earlier runs
   and says on which files each was made.
 
-1. Four states of the files
+1. Five states of the files
   State A, 2026-12-01 20:47 to 21:17. 42 Lean files. Challenge.lean sha256 72a29b18...8c19.
   State B, 2026-12-01 21:38. The notes in the docstring of Challenge.lean were edited, in note (d) only:
     "floating point" became "numerical", and the words "for every `n >= 1` in the five rows and for some
@@ -23,7 +23,7 @@ About this record
     CoincidenceCount/AxiomsAll.lean were extended. Challenge.lean, Solution.lean, comparator.json,
     CoincidenceCount/Defs.lean and CoincidenceCount/Rows/Eleven.lean are byte-identical to state B, and so
     are 37 of the 42 Lean files of state B (the five that changed are named in section 3).
-  State D, 2026-12-02 17:12 to 17:44, THE PRESENT STATE. 56 Lean files: three uncompared modules were
+  State D, 2026-12-02 17:12 to 17:44. 56 Lean files: three uncompared modules were
     added (CoincidenceCount/Rows/Pisot6SharpData.lean, Pisot6Sharp.lean, SixSharp.lean; section 3); the
     docstring of CoincidenceCount/Rows/FiveSharp.lean and Axioms.lean were edited; the first docstring line
     of Challenge.lean (the title) was set. Solution.lean (regenerated, byte-identical), comparator.json,
@@ -31,6 +31,14 @@ About this record
     53 Lean files of state C (Challenge.lean, FiveSharp.lean, Axioms.lean and, after the Comparator run,
     the docstring of CoincidenceCount/Rows/RowQWitness.lean changed). README.md and formalization.yaml
     were completed.
+  State E, 2026-12-02 (after state D), THE PRESENT STATE. README.md, formalization.yaml and this record
+    only: the corrections of two reads of the package against its sources, made before the package
+    was pushed. No Lean file, comparator.json or lake file changed, so the last builds and axioms recorded
+    below for state D (default targets 17:42:55, Axioms 17:43:30) are runs on the Lean files of state E;
+    the Comparator run (17:22:18) was made before the docstring edit of
+    CoincidenceCount/Rows/RowQWitness.lean, a module outside the import closure of Solution.lean
+    (section 7), and its three inputs have the hashes of the present Challenge.lean, Solution.lean and
+    comparator.json. SHA256SUMS is unchanged and checks 64 of 64 OK.
 
 2. Toolchain and dependencies
   Lean: leanprover/lean4:v4.35.0-rc2 (lean-toolchain)
@@ -232,10 +240,11 @@ About this record
   one compared theorem, which does not use them. In state D the module Rows/Pisot6Sharp.lean compiled in
   414 s, and the run that compiled it peaked at 5.92 GB; it is compiled after RowQCheck and is not imported
   by Solution.lean.
-  Metadata. formalization.yaml (state D) loads in the registry's contract (python3.11,
+  Metadata. formalization.yaml (state E) loads in the registry's contract (python3.11,
     scripts.submission_contract of a local copy of PalomarSubmission at 14aa8d6b3c2f):
     normalized_provenance gives result_origin "source-based", repository_role "substantive-development"
-    (run on the state D file). YAML parses; description 3056 characters, name 88 characters. Sources: four
+    (run on the state E file). YAML parses; description 3096 characters (the limit is 10,000), name 88
+    characters. Sources: four
     (adapts, background, formalizes, background); related formalizations: two.
   Classification codes, checked in state A against the same copy's taxonomies and not changed since:
     11K16, 28A80, 11R06, 15B48, 37B10 and math.NT, math.DS are all present.

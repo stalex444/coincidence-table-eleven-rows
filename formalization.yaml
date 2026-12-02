@@ -80,14 +80,17 @@ sources:
     # Read in the arXiv text 1801.07118v1. The journal version was not
     # opened; its DOI was checked against Crossref.
     type: "paper"
-    location: "Table 1 and Proposition 3.5"
+    location: "Table 1, Proposition 3.5, Section 3 (the graph G, the matrices M0 and M1, the pruned graph G') and Section 2 (the set V_beta, Lemma 2.3)"
     relationship: "adapts"
     note: >-
       THE TABLE. Table 1 ("Lower bounds for all hyperbolic beta of degree
       2, 3 and 4") lists the eleven polynomials of the compared statement,
       labels each "Pisot" or "not Pisot", and prints for each the number
       -log(lambda)/log(beta) to five decimals, where lambda is the largest
-      eigenvalue of a matrix of the paper and the number is a lower bound
+      eigenvalue of the paper's matrix (1-p)M0 + pM1 at p = 1/2 (Section 3:
+      weights 1/4, 1/2, 1/4 on the edges x -> beta x - 1, beta x, beta x + 1,
+      one quarter of this repository's step weights 1, 2, 1, on the paper's
+      finite vertex set V_beta) and the number is a lower bound
       for H(beta)/log(beta) (their Proposition 3.5), stated as a bound on
       the Hausdorff dimension. The printed entry is above 1 in the five
       rows labelled "not Pisot" and below 1 in the six labelled "Pisot".
@@ -103,7 +106,15 @@ sources:
       kernel. The table's labels "Pisot" and "not Pisot" are used only to
       name the two groups; they are not statements of this entry. The
       paper's proposition and its dimension results are cited, not
-      formalized. The relationship is "adapts" because
+      formalized. The proofs work on the full graph of the steps
+      x -> beta x + eps, eps in {-1, 0, 1}, written on remainders modulo f;
+      the paper's graph G (Section 3) is its part on the paper's set V_beta
+      (Section 2). The certificates are carried by the states on a closed
+      walk through 0 (compare the paper's pruned graph G', Section 3.3), and
+      in the first group they show that a walk from 0 that leaves those
+      states never returns to 0, by the argument of the paper's Lemma 2.3
+      (stated as Lemma 1 of the author's draft).
+      The relationship is "adapts" because
       the policy defines it as "it changes or extends the source's
       result": the source's result is a numerical bound on a dimension,
       and the entry's is an exact statement about Z_n(f). The policy
@@ -144,7 +155,7 @@ sources:
       - "Stephanie Alexander"
     id: "unpublished draft, dated 17 July 2026"
     type: "other"
-    location: "Theorem 1 (Section 3; the theorem titled 'The alpha = 2 test cannot fire at lambda = 1/Q')"
+    location: "Theorem 1 (Section 3; the theorem titled 'The alpha = 2 test cannot fire at lambda = 1/Q'); also Lemma 1 (Section 2) and Sections 4 to 7"
     relationship: "formalizes"
     note: >-
       THE x^4 - x - 1 CLAUSE (the author's own draft; not public). Its
@@ -168,7 +179,14 @@ sources:
       (CoincidenceCount.RowQ.Zn_lower_explicit,
       CoincidenceCount.RowQ.theta_pow_le). The draft's statement about the
       limit of Z_n^(1/n) and its conclusion about the Feng-Wang criterion
-      are not formalized.
+      are not formalized. The draft also records (Section 7, from theta > 4/M
+      in its Section 4 and the identity of Z_n for x^4 - x - 1 and
+      x^4 - x^3 - 1 in its Section 5) that "the alpha=2 test does fire
+      asymptotically for the sister" x^4 - x^3 - 1; the repository proves
+      that row's clause by its own certificate. The draft's Section 7 also
+      gives, for x^3 - x - 1, a certified growth rate 3.0195190526494805...
+      (+-2e-70), which gives the correlation dimension 0.99999012... < 1;
+      that is, a rate above 4/beta.
     license: "unknown"
     author_endorsement: "participated"
   - title: "Entropy and singularity of infinite convolutions"

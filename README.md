@@ -81,8 +81,9 @@ finite certificate (section "The proofs").
   least `n`.
 * Nothing about other polynomials: no general theorem relating the two cases to a property of `f` is
   proved here (for the published one on the Pisot side, see the context paragraph above). The split into
-  five and six is a statement about these eleven rows. Feng and Wang's Theorem 1.1 gives numbers,
-  described there as neither Pisot nor Salem, for which the density, if it exists, is not in `L²`.
+  five and six is a statement about these eleven rows. Feng and Wang's Theorem 1.1 gives numbers `β`
+  (largest real roots of `xᵈ − xᵈ⁻¹ − ⋯ − xᵏ − 1`, `k ≥ 3`; their `n` is this `d`), proved there (their Theorem 1.2)
+  to be neither Pisot nor Salem for large `d`, for which the density, if it exists, is not in `L²`.
 * Novelty of the eleven comparisons is not claimed (next section).
 
 ## What is published
@@ -97,25 +98,41 @@ finite certificate (section "The proofs").
   (1.38670, 2.50349, 1.98480, 1.61576, 3.49147) and below 1 in the six labelled "Pisot" (0.99240, 0.96422,
   0.97333, 0.99912, 0.99999, 0.99999, in the order of the second group). There the column
   is a lower bound for `H(β)/log β` (their Proposition 3.5), stated as a bound on the Hausdorff dimension;
-  the `L²` test does not appear in it. Read as `(log 4 − log r)/log β`, with `r` the growth rate of `Zₙ(f)`,
-  an entry above 1 is `r < 4/β` and an entry below 1 is `r > 4/β`. An exact computation made in preparing
-  this entry (not in the repository) reproduced all five printed decimals in all eleven rows under this
-  reading; the reading itself is not formalized here.
-* The clause for `X⁴ − X − 1` is proved in Theorem 1 of the author's unpublished draft *Bernoulli
+  the `L²` test does not appear in it. Their `λ` is the largest eigenvalue of `(1 − p)M₀ + pM₁` (§3) at
+  `p = 1/2`, which puts the weights 1/4, 1/2, 1/4 on the edges `x → βx − 1`, `βx`, `βx + 1` of their graph:
+  one quarter of the step weights of section "The proofs", on their finite vertex set `V_β` (described there). So `λ = r/4` when
+  `r`, the growth rate of `Zₙ(f)`, is the largest eigenvalue of those weights on `V_β`, and the entry is
+  `(log 4 − log r)/log β`: an entry above 1
+  is `r < 4/β` and an entry below 1 is `r > 4/β`. An exact computation made in preparing this entry (not in
+  the repository) reproduced all five printed decimals in all eleven rows under this reading; the reading
+  itself is not formalized here.
+* The clause for `X⁴ − X − 1` is proved in Theorem 1 (Section 3, "The α = 2 test cannot fire at λ = 1/Q") of the author's unpublished draft *Bernoulli
   convolutions at the Pisot gateway of xⁿ = x + 1* (17 July 2026), at the positive real root `Q` of
-  `X⁴ − X − 1`. There an explicit strictly positive integer vector `v` and rationals `θ < μ` with
+  `X⁴ − X − 1`. There an explicit strictly positive integer vector `v` (the draft's "Collatz–Wielandt witness", abstract) and rationals `θ < μ` with
   `θ·v ≤ Aᵀv ≤ μ·v` entrywise, verified in exact integer arithmetic, give `Zₙ ≤ μⁿ` for `n ≥ 1` and place
   the growth rate `lim Zₙ^(1/n)` in `[θ, μ]`; an exact rational comparison gives `μ < 4/Q` with margin at
   least 0.378712, so that `Zₙ < (4/Q)ⁿ` for every `n ≥ 1`; and the theorem concludes that "the Feng–Wang
   `α = 2` criterion can never fire at `λ = 1/Q`". The constant `μ = p/q` of
   `CoincidenceCount/Rows/RowQData.lean` is that draft's, the 1253 live states come from its graph builder,
   and its witness is checked by the kernel in this repository (section "Also proved in the repository, not
-  compared"). The draft is not public.
+  compared"). The draft also records, from its lower witness (`θ > 4/M`, margin at least 9.80848438×10⁻⁶,
+  `M` the positive root of `X⁴ − X³ − 1`; its Section 4) and its Section 5 (an exact anti-isomorphism between the two
+  1253-state graphs, hence the same `Zₙ` for `X⁴ − X − 1` and `X⁴ − X³ − 1`), that "the `α=2` test does fire
+  asymptotically for the sister" (Section 7): the clause for `X⁴ − X³ − 1`, for every large `n`. The
+  repository proves that clause by its own certificate. The draft's Section 7 also gives, for `X³ − X − 1`, the
+  certified growth rate `3.0195190526494805…` (±2×10⁻⁷⁰), which gives the correlation dimension
+  `0.99999012…`; that is below 1, so the rate is above `4/β`: that row's clause for every large `n`. The draft is not public.
 * What this repository adds: the statement about `Zₙ(f)` itself, from its definition, in exact arithmetic,
   checked by the Lean kernel: for every `n ≥ 1` in the five rows (for `X⁴ − X − 1`, a kernel check of the
-  conclusion `Zₙ(f) < (4/β)ⁿ` of the draft's Theorem 1), and for some `n ≥ 1` in the six (explicit values
+  conclusion `Zₙ(f) < (4/β)ⁿ` of the draft's Theorem 1, and of the two facts behind the draft's reduction of
+  `Zₙ(f)` to walks on the 1253 states (its Section 2: transfer recursion, Lemma 1, computer enumeration):
+  `Zₙ(f)` is the weighted count of walks from `0` back to `0` in the full graph, and a walk from `0` that
+  leaves the 1253 states never returns to `0`, inside the proof of `cert_boundT`; the bound itself is proved on
+  the full graph), and for
+  some `n ≥ 1` in the six (explicit values
   are proved in the library). It holds in every linearly ordered field, and the positive root is proved unique.
-* Whether the eleven comparisons have been stated in this form before is unknown. None was found in a thin
+* Apart from the author's draft (above: the rows `X⁴ − X − 1`, `X⁴ − X³ − 1` and `X³ − X − 1`), whether the eleven
+  comparisons have been stated in this form before is unknown. None was found in a thin
   search on 2026-12-01 (four web searches and the texts of Akiyama, Feng, Kempton and
   Persson and of Feng and Wang). That is a search result.
 * On the Pisot side, `(4/β)ⁿ < Zₙ(f)` for every large `n` follows from a published theorem by an elementary
@@ -124,15 +141,25 @@ finite certificate (section "The proofs").
 ## The proofs
 
 `Zₙ(f)` is first rewritten, by algebra alone, as a weighted count of walks of length `n` from the state
-`0` in a graph on `ℤᵐ` (`m = deg f`): a state is a remainder modulo `f`, a step is
+`0` back to `0` in a graph on `ℤᵐ` (`m = deg f`): a state is a remainder modulo `f`, a step is
 `s ↦ X·s + e` with `e ∈ {0, 1, −1}`, with weight 2 for `e = 0` and weight 1 for `e = ±1`
-(`CoincidenceCount/Count.lean`, `CoincidenceCount/Gen/Count.lean`, `CoincidenceCount/Gen/Fires.lean`).
+(`CoincidenceCount/Count.lean`, `CoincidenceCount/Gen/Count.lean`, `CoincidenceCount/Gen/Fires.lean`;
+an equality for every monic quartic, and for degrees 2 and 3 the inequality walks ≤ `Zₙ(f)`, the direction
+the lower bounds use). For `f` the minimal polynomial of `β`, the graph `G` of Akiyama, Feng, Kempton and
+Persson (2020, §3: an edge `x → βx + ε` for `ε ∈ {−1, 0, 1}`) is the part of this graph on their set `V_β`
+(§2: the states reached from `0` with `|x⁽ʲ⁾| ≤ 1/(|β⁽ʲ⁾| − 1)` at every conjugate `β⁽ʲ⁾`, `β` included, of
+modulus above 1), and there the weights are four times their matrix `(1 − p)M₀ + pM₁` at `p = 1/2`. The live states of the first group below and the listed
+states of the second are exactly the states on a closed walk through `0` (checked by a computation outside the repository); see their pruned graph `G′` (§3.3) and the column "size of G′" of their
+Table 1, which has the same sizes in ten rows and prints 1693 for `X⁴ − X − 1` (the author's draft,
+Section 6, derives both 1693 and 1253 from one construction).
 
 First group (upper bounds). For each `f` the repository carries a finite certificate: a list of "live"
 states with positive integer weights `u`, a rational `μ = p/q` with `q·(2u(s₀) + u(s₁) + u(s₋₁)) ≤ p·u(s)` at
 every live state, and a finite "trap" of states that can never return to `0`. That a state never returns
-is proved from the roots of `f` outside the unit circle, with two real-arithmetic lemmas (one for a real
-root, one for a complex pair, stated over `ℝ` through a quadratic factor) and integer interval checks.
+is proved from the roots of `f` outside the unit circle, in two real-arithmetic lemmas (one for a real root,
+one for a complex pair, stated over `ℝ` through a quadratic factor) and integer interval checks, by the
+argument in the proof of Lemma 2.3 of Akiyama, Feng, Kempton and Persson, stated as Lemma 1 of the author's
+draft: once `|x⁽ʲ⁾| > 1/(|β⁽ʲ⁾| − 1)` at a conjugate `β⁽ʲ⁾` of modulus above 1, every step keeps it so.
 This gives `qⁿ·Zₙ(f) ≤ pⁿ` for every `n`; a sign test at `4q/p` gives `p/q < 4/β`. Sizes: 21, 9, 25, 1253 and
 21 live states, in the order of the first group.
 
@@ -142,7 +169,7 @@ Second group (lower bounds). For each `f`: a list of states with weights `u` and
 bracket of `β` then gives one explicit `n` with `(4/β)ⁿ < Zₙ(f)`. Sizes: 5, 7, 9, 49, 179 and 1253 states, in the order of the second group.
 
 Every finite check is a kernel evaluation (`decide` or `decide +kernel`); there is no `native_decide`. The certificates
-were produced by scripts outside this repository; the scripts are not trusted, and the kernel re-checks
+were produced by scripts from the author's coincidence-graph builder, outside this repository; the scripts are not trusted, and the kernel re-checks
 everything that is used. The positive root is shown unique by an algebraic identity in each row.
 
 Controls (`CoincidenceCount/Controls.lean`, not compared): each of the eleven clauses, moved to the other
